@@ -1,0 +1,204 @@
+/* =========================================================
+   ADDING MACHINE — Calculator
+   Design tokens
+   ========================================================= */
+:root {
+  --body-dark: #20281f;
+  --body-panel: #2b3527;
+  --seam: #171d15;
+
+  --lcd-bg: #0b1f14;
+  --lcd-text: #8bffb0;
+  --lcd-dim: #3f7a5a;
+
+  --tape-bg: #efe7d3;
+  --tape-text: #2a2a26;
+  --tape-line: #cfc4a1;
+
+  --cream: #f2ead9;
+  --cream-text: #2a2a26;
+  --brass: #c08a4e;
+  --brass-text: #3a2410;
+  --red: #a4342a;
+  --red-text: #fdeee9;
+
+  --font-display: "VT323", monospace;
+  --font-tape: "Special Elite", monospace;
+  --font-key: "Space Mono", monospace;
+
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seam);
+  padding: 32px 16px;
+  font-family: var(--font-key);
+}
+
+/* =========================================================
+   Machine body
+   ========================================================= */
+.machine {
+  width: min(94vw, 380px);
+  background: var(--body-dark);
+  border-radius: 20px;
+  padding: 18px 18px 22px;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.5), inset 0 0 0 1px #3a4634;
+}
+
+/* =========================================================
+   Signature element: paper tape
+   ========================================================= */
+.tape-window {
+  background: var(--body-panel);
+  border-radius: 8px 8px 0 0;
+  padding: 10px 10px 0;
+  height: 96px;
+  overflow: hidden;
+  position: relative;
+}
+.tape {
+  background: var(--tape-bg);
+  color: var(--tape-text);
+  font-family: var(--font-tape);
+  font-size: 13px;
+  padding: 10px 12px 16px;
+  display: flex;
+  flex-direction: column-reverse;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.tape::-webkit-scrollbar { display: none; }
+.tape-line {
+  margin: 0 0 6px;
+  border-bottom: 1px dashed var(--tape-line);
+  padding-bottom: 6px;
+  line-height: 1.4;
+}
+.tape-start { color: #8a8370; text-align: center; letter-spacing: 1px; }
+
+.tape-tear {
+  height: 10px;
+  background:
+    linear-gradient(135deg, var(--tape-bg) 50%, transparent 50%) 0 0,
+    linear-gradient(45deg, var(--tape-bg) 50%, transparent 50%) 0 0;
+  background-size: 12px 12px;
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+/* =========================================================
+   LCD display
+   ========================================================= */
+.display-panel {
+  background: var(--lcd-bg);
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 10px 16px 6px;
+  text-align: right;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.6);
+}
+.display-expression {
+  font-family: var(--font-key);
+  font-size: 12px;
+  color: var(--lcd-dim);
+  letter-spacing: 1px;
+  min-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.display-main {
+  font-family: var(--font-display);
+  font-size: 52px;
+  line-height: 1.1;
+  color: var(--lcd-text);
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 0 8px rgba(139, 255, 176, 0.35);
+}
+
+/* =========================================================
+   Keypad
+   ========================================================= */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.key {
+  font-family: var(--font-key);
+  font-weight: 700;
+  font-size: 18px;
+  border: none;
+  border-radius: var(--radius);
+  height: 58px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.key-num {
+  background: var(--cream);
+  color: var(--cream-text);
+  box-shadow: 0 4px 0 #b8ae94, 0 6px 10px rgba(0,0,0,0.35);
+}
+.key-func {
+  background: #dcd3bb;
+  color: var(--cream-text);
+  box-shadow: 0 4px 0 #a89d80, 0 6px 10px rgba(0,0,0,0.35);
+  font-size: 16px;
+}
+.key-op {
+  background: var(--brass);
+  color: var(--brass-text);
+  box-shadow: 0 4px 0 #8f6633, 0 6px 10px rgba(0,0,0,0.35);
+}
+.key-equals {
+  background: var(--red);
+  color: var(--red-text);
+  box-shadow: 0 4px 0 #6f2119, 0 6px 10px rgba(0,0,0,0.35);
+}
+.key-zero { grid-column: span 1; }
+
+.key:active,
+.key.pressed {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 rgba(0,0,0,0.35);
+}
+.key:focus-visible {
+  outline: 2px solid var(--lcd-text);
+  outline-offset: 2px;
+}
+
+.brand-plate {
+  text-align: center;
+  color: #5c6b53;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 16px 0 0;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+@media (max-width: 380px) {
+  .display-main { font-size: 42px; }
+  .key { height: 52px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key { transition: none; }
+}

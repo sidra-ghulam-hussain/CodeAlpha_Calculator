@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adding Machine — Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=VT323&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="machine">
+
+    <!-- Signature element: scrolling paper tape receipt -->
+    <section class="tape-window" aria-label="Calculation history">
+      <div class="tape" id="tape">
+        <p class="tape-line tape-start">— NEW TAPE —</p>
+      </div>
+    </section>
+    <div class="tape-tear" aria-hidden="true"></div>
+
+    <!-- LCD display -->
+    <section class="display-panel">
+      <div class="display-expression" id="expression">&nbsp;</div>
+      <div class="display-main" id="display">0</div>
+    </section>
+
+    <!-- Keypad -->
+    <section class="keypad" id="keypad">
+      <button class="key key-func" data-action="clear">AC</button>
+      <button class="key key-func" data-action="sign">±</button>
+      <button class="key key-func" data-action="percent">%</button>
+      <button class="key key-op" data-action="divide">÷</button>
+
+      <button class="key key-num" data-num="7">7</button>
+      <button class="key key-num" data-num="8">8</button>
+      <button class="key key-num" data-num="9">9</button>
+      <button class="key key-op" data-action="multiply">×</button>
+
+      <button class="key key-num" data-num="4">4</button>
+      <button class="key key-num" data-num="5">5</button>
+      <button class="key key-num" data-num="6">6</button>
+      <button class="key key-op" data-action="subtract">−</button>
+
+      <button class="key key-num" data-num="1">1</button>
+      <button class="key key-num" data-num="2">2</button>
+      <button class="key key-num" data-num="3">3</button>
+      <button class="key key-op" data-action="add">+</button>
+
+      <button class="key key-num key-zero" data-num="0">0</button>
+      <button class="key key-num" data-action="decimal">.</button>
+      <button class="key key-equals" data-action="equals">=</button>
+    </section>
+
+    <p class="brand-plate">MODEL 7 &middot; ADDING MACHINE &middot; EST. 2026</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
